@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jobell Sochayseng | Portfolio</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #fdfdfd;
+      color: #333;
+    }
+    header {
+      background-color: #0b1d3b; /* Navy */
+      color: white;
+      padding: 50px 20px;
+      text-align: center;
+    }
+    header h1 {
+      font-size: 2.5em;
+      margin: 0;
+    }
+    header p {
+      font-size: 1.2em;
+      color: #d4af37; /* Gold */
+    }
+    nav {
+      background: #0b1d3b;
+      display: flex;
+      justify-content: center;
+      padding: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: 500;
+    }
+    nav a:hover {
+      color: #d4af37;
+    }
+    section {
+      padding: 60px 20px;
+      max-width: 1000px;
+      margin: auto;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.6s ease;
+    }
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    h2 {
+      color: #0b1d3b;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .skills-list, .portfolio-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+    }
+    .skill, .portfolio-item {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 15px;
+      width: 250px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+      text-align: center;
+    }
+    .portfolio-item h3 {
+      color: #d4af37;
+    }
+    footer {
+      background: #0b1d3b;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+    }
+    .btn {
+      display: inline-block;
+      background: #d4af37;
+      color: #0b1d3b;
+      padding: 10px 20px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+    .btn:hover {
+      background: #b8932d;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Jobell Sochayseng</h1>
+    <p>E-commerce & Admin Specialist | Helping Businesses Sell Millions Online</p>
+    <a href="CV.pdf" class="btn" download>Download My CV</a>
+  </header>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <p style="text-align:center;">
+      I am a results-driven professional with proven expertise in e-commerce, administrative support, and digital marketing.
+      I’ve led successful online sales campaigns, closed high-value projects, and trained entrepreneurs to thrive in the digital marketplace.
+      My adaptability, creativity, and strategic mindset have consistently delivered exceptional results.
+    </p>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills-list">
+      <div class="skill">Lazada, Shopee, and TikTok Store Management</div>
+      <div class="skill">Sales Strategy & Target Achievement</div>
+      <div class="skill">Administrative & Executive Assistance</div>
+      <div class="skill">Social Media Marketing & Training</div>
+      <div class="skill">Canva & CapCut for Photo/Video Editing</div>
+      <div class="skill">Client Relationship Management</div>
+    </div>
+  </section>
+
+  <section id="portfolio">
+    <h2>Portfolio Highlights</h2>
+    <div class="portfolio-list">
+      <div class="portfolio-item">
+        <h3>₱1.1M TikTok Store Sales</h3>
+        <p>Achieved record-breaking sales in March 2025 through strategic campaigns and product optimization.</p>
+      </div>
+      <div class="portfolio-item">
+        <h3>₱1M Project Closed</h3>
+        <p>Secured a major partnership with an Australian client in July 2024.</p>
+      </div>
+      <div class="portfolio-item">
+        <h3>Lazada Team Success</h3>
+        <p>Led a team to achieve ₱300K in monthly sales through effective leadership and marketing strategies.</p>
+      </div>
+      <div class="portfolio-item">
+        <h3>Workshop Speaker</h3>
+        <p>Speaker/Trainer for “How to Sell Millions using Facebook and TikTok” workshop.</p>
+      </div>
+      <div class="portfolio-item">
+        <h3>Entrepreneur Training</h3>
+        <p>Conducted social media marketing training in collaboration with ACE & MKP.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <p style="text-align:center;">📧 Email: <a href="mailto:jobellsochayseng16@gmail.com">jobellsochayseng16@gmail.com</a></p>
+    <p style="text-align:center;">🔗 LinkedIn: </p>
+    <p style="text-align:center;">🔗 Facebook: </p>
+  </section>
+
+  <footer>
+    &copy; 2025 Jobell Sochayseng. All Rights Reserved.
+  </footer>
+
+  <script>
+    // Smooth scroll animation
+    document.querySelectorAll('nav a').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    // Reveal sections on scroll
+    const sections = document.querySelectorAll('section');
+    const revealOnScroll = () => {
+      const triggerBottom = window.innerHeight * 0.85;
+      sections.forEach(sec => {
+        const rect = sec.getBoundingClientRect().top;
+        if (rect < triggerBottom) {
+          sec.classList.add('visible');
+        }
+      });
+    };
+    window.addEventListener('scroll', revealOnScroll);
+    revealOnScroll();
+  </script>
+
+</body>
+</html>
